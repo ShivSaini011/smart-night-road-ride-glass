@@ -4,6 +4,8 @@ const elements = {
   rideState: document.querySelector("#ride-state"),
   hazardList: document.querySelector("#hazard-list"),
   hazardCount: document.querySelector("#hazard-count"),
+  hazardOverlay: document.querySelector("#hazard-overlay"),
+  distanceCallout: document.querySelector("#distance-callout"),
 };
 
 const state = {
@@ -16,6 +18,12 @@ const severities = ["low", "medium", "high"];
 
 function renderHazards() {
   elements.hazardCount.textContent = String(state.hazards.length);
+  const nearest = state.hazards[0];
+  elements.hazardOverlay.innerHTML = nearest
+    ? `<div class="detected-marker severity-${nearest.severity}"><span></span><strong>${nearest.label}</strong></div>`
+    : "";
+  elements.distanceCallout.hidden = !nearest;
+  elements.distanceCallout.textContent = nearest ? `${nearest.distance} AHEAD` : "";
   if (state.hazards.length === 0) {
     elements.hazardList.innerHTML = '<p class="empty-state">No road reports yet.</p>';
     return;

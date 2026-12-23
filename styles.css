@@ -133,6 +133,14 @@ h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
   border: 1px solid #62e2d276;
   border-radius: 50%;
 }
+.hazard-overlay { position: absolute; inset: 0; pointer-events: none; }
+.detected-marker { position: absolute; top: 57%; left: 61%; display: grid; justify-items: center; gap: 7px; color: #fff; font-size: 10px; text-shadow: 0 1px 5px #000; animation: marker-in .25s ease-out; }
+.detected-marker span { width: 52px; height: 34px; border: 2px solid var(--amber); border-radius: 50%; box-shadow: 0 0 15px #ffca6570; }
+.detected-marker.severity-low span { border-color: var(--cyan); box-shadow: 0 0 15px #62e2d270; }
+.detected-marker.severity-high span { border-color: #ff7777; box-shadow: 0 0 15px #ff777770; }
+.distance-callout { position: absolute; right: 18px; bottom: 18px; padding: 8px 10px; border: 1px solid #ffca6570; border-radius: 8px; color: #ffe3a9; background: #10191edb; font-size: 10px; letter-spacing: .08em; }
+.distance-callout[hidden] { display: none; }
+@keyframes marker-in { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: scale(1); } }
 .scene-label { position: absolute; top: 18px; left: 18px; color: #cad9db; }
 .live-dot { display: inline-block; width: 6px; height: 6px; margin-right: 7px; border-radius: 50%; background: var(--cyan); }
 .footer { padding-top: 16px; font-size: 11px; }
