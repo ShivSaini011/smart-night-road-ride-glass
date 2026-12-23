@@ -5,6 +5,8 @@ const elements = {
   cameraFeed: document.querySelector("#camera-feed"),
   roadScene: document.querySelector("#road-scene"),
   sceneStatus: document.querySelector("#scene-status"),
+  locationButton: document.querySelector("#location-button"),
+  locationValue: document.querySelector("#location-value"),
   rideState: document.querySelector("#ride-state"),
   hazardList: document.querySelector("#hazard-list"),
   hazardCount: document.querySelector("#hazard-count"),
@@ -75,6 +77,26 @@ elements.cameraButton.addEventListener("click", async () => {
   } catch (error) {
     elements.sceneStatus.textContent = error.name === "NotAllowedError" ? "CAMERA PERMISSION DENIED" : "CAMERA FAILED";
   }
+});
+elements.locationButton.addEventListener("click", () => {
+  if (!navigator.geolocation) {
+    elements.locationValue.textContent = "Unavailable";
+    return;
+  }
+  elements.locationButton.disabled = true;
+  elements.locationValue.textContent = "Requesting…";
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      elements.locationValue.textContent = `${coords.latitude.toFixed(3)}, ${coords.longitude.toFixed(3)}`;
+      elements.locationButton.textContent = "Refresh";
+      elements.locationButton.disabled = false;
+    },
+    (error) => {
+      elements.locationValue.textContent = error.code === error.PERMISSION_DENIED ? "Permission denied" : "Unavailable";
+      elements.locationButton.disabled = false;
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 30000 },
+  );
 });
 elements.detectButton.addEventListener("click", () => {
   if (!state.tracking) setTracking(true);
