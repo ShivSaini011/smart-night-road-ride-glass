@@ -10,6 +10,7 @@ const elements = {
   rideState: document.querySelector("#ride-state"),
   hazardList: document.querySelector("#hazard-list"),
   hazardCount: document.querySelector("#hazard-count"),
+  clearButton: document.querySelector("#clear-button"),
   hazardOverlay: document.querySelector("#hazard-overlay"),
   distanceCallout: document.querySelector("#distance-callout"),
 };
@@ -25,6 +26,7 @@ const severities = ["low", "medium", "high"];
 
 function renderHazards() {
   elements.hazardCount.textContent = String(state.hazards.length);
+  elements.clearButton.disabled = state.hazards.length === 0;
   const nearest = state.hazards[0];
   elements.hazardOverlay.innerHTML = nearest
     ? `<div class="detected-marker severity-${nearest.severity}"><span></span><strong>${nearest.label}</strong></div>`
@@ -56,6 +58,10 @@ function setTracking(isTracking) {
 }
 
 elements.trackButton.addEventListener("click", () => setTracking(!state.tracking));
+elements.clearButton.addEventListener("click", () => {
+  state.hazards = [];
+  renderHazards();
+});
 elements.cameraButton.addEventListener("click", async () => {
   if (state.cameraStream) {
     state.cameraStream.getTracks().forEach((track) => track.stop());

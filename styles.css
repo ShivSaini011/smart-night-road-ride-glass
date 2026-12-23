@@ -98,6 +98,10 @@ h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
 .hazards-section { margin-top: 20px; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; }
 .section-heading h3 { margin: 0; font-size: 12px; }
+.report-tools { display: flex; align-items: center; gap: 8px; }
+.clear-button { padding: 3px 0; border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 10px; }
+.clear-button:disabled { opacity: .4; cursor: default; }
+.clear-button:focus-visible { outline: 1px solid var(--cyan); outline-offset: 3px; }
 .count-pill { min-width: 20px; padding: 3px 6px; border-radius: 12px; color: var(--cyan); background: #62e2d21b; text-align: center; font-size: 10px; }
 .hazard-list { display: grid; gap: 8px; margin-top: 12px; }
 .empty-state { margin: 0 !important; padding: 14px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); font-size: 11px !important; text-align: center; }
