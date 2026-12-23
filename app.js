@@ -54,7 +54,13 @@ function setTracking(isTracking) {
   elements.trackButton.textContent = isTracking ? "Stop tracking" : "Start tracking";
   elements.rideState.textContent = isTracking ? "Tracking demo · detections simulated" : "Standby";
   elements.rideState.classList.toggle("is-tracking", isTracking);
-  elements.sceneStatus.textContent = isTracking ? "TRACKING DEMO" : state.cameraStream ? "LIVE CAMERA" : "DEMO SCENE";
+  updateSceneStatus();
+}
+
+function updateSceneStatus() {
+  elements.sceneStatus.textContent = state.tracking
+    ? "TRACKING DEMO"
+    : state.cameraStream ? "LIVE CAMERA" : "DEMO SCENE";
 }
 
 elements.trackButton.addEventListener("click", () => setTracking(!state.tracking));
@@ -69,7 +75,7 @@ elements.cameraButton.addEventListener("click", async () => {
     elements.cameraFeed.srcObject = null;
     elements.roadScene.classList.remove("camera-active");
     elements.cameraButton.textContent = "Use camera";
-    elements.sceneStatus.textContent = "DEMO SCENE";
+    updateSceneStatus();
     return;
   }
   if (!navigator.mediaDevices?.getUserMedia) {
@@ -81,7 +87,7 @@ elements.cameraButton.addEventListener("click", async () => {
     elements.cameraFeed.srcObject = state.cameraStream;
     elements.roadScene.classList.add("camera-active");
     elements.cameraButton.textContent = "Stop camera";
-    elements.sceneStatus.textContent = "LIVE CAMERA";
+    updateSceneStatus();
   } catch (error) {
     elements.sceneStatus.textContent = error.name === "NotAllowedError" ? "CAMERA PERMISSION DENIED" : "CAMERA FAILED";
   }
@@ -119,6 +125,10 @@ elements.detectButton.addEventListener("click", () => {
   });
   state.hazards = state.hazards.slice(0, 6);
   renderHazards();
+
+  window.addEventListener("pagehide", () => {
+    state.cameraStream?.getTracks().forEach((track) => track.stop());
+  });
 });
 
 renderHazards();
