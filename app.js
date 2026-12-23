@@ -9,7 +9,10 @@ const elements = {
 const state = {
   tracking: false,
   hazards: [],
+  nextSeverity: 0,
 };
+
+const severities = ["low", "medium", "high"];
 
 function renderHazards() {
   elements.hazardCount.textContent = String(state.hazards.length);
@@ -38,13 +41,16 @@ function setTracking(isTracking) {
 elements.trackButton.addEventListener("click", () => setTracking(!state.tracking));
 elements.detectButton.addEventListener("click", () => {
   if (!state.tracking) setTracking(true);
+  const severity = severities[state.nextSeverity % severities.length];
+  state.nextSeverity += 1;
   state.hazards.unshift({
     id: crypto.randomUUID(),
-    label: "Pothole",
-    severity: "medium",
-    distance: "35 m",
+    label: severity === "low" ? "Uneven surface" : "Pothole",
+    severity,
+    distance: `${20 + Math.round(Math.random() * 45)} m`,
     time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
   });
+  state.hazards = state.hazards.slice(0, 6);
   renderHazards();
 });
 
