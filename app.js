@@ -1,6 +1,10 @@
 const elements = {
   trackButton: document.querySelector("#track-button"),
+  cameraButton: document.querySelector("#camera-button"),
   detectButton: document.querySelector("#detect-button"),
+  cameraFeed: document.querySelector("#camera-feed"),
+  roadScene: document.querySelector("#road-scene"),
+  sceneStatus: document.querySelector("#scene-status"),
   rideState: document.querySelector("#ride-state"),
   hazardList: document.querySelector("#hazard-list"),
   hazardCount: document.querySelector("#hazard-count"),
@@ -10,6 +14,7 @@ const elements = {
 
 const state = {
   tracking: false,
+  cameraStream: null,
   hazards: [],
   nextSeverity: 0,
 };
@@ -47,6 +52,30 @@ function setTracking(isTracking) {
 }
 
 elements.trackButton.addEventListener("click", () => setTracking(!state.tracking));
+elements.cameraButton.addEventListener("click", async () => {
+  if (state.cameraStream) {
+    state.cameraStream.getTracks().forEach((track) => track.stop());
+    state.cameraStream = null;
+    elements.cameraFeed.srcObject = null;
+    elements.roadScene.classList.remove("camera-active");
+    elements.cameraButton.textContent = "Use camera";
+    elements.sceneStatus.textContent = "DEMO SCENE";
+    return;
+  }
+  if (!navigator.mediaDevices?.getUserMedia) {
+    elements.sceneStatus.textContent = "CAMERA UNAVAILABLE";
+    return;
+  }
+  try {
+    state.cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    elements.cameraFeed.srcObject = state.cameraStream;
+    elements.roadScene.classList.add("camera-active");
+    elements.cameraButton.textContent = "Stop camera";
+    elements.sceneStatus.textContent = "LIVE CAMERA";
+  } catch (error) {
+    elements.sceneStatus.textContent = error.name === "NotAllowedError" ? "CAMERA PERMISSION DENIED" : "CAMERA FAILED";
+  }
+});
 elements.detectButton.addEventListener("click", () => {
   if (!state.tracking) setTracking(true);
   const severity = severities[state.nextSeverity % severities.length];
