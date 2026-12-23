@@ -23,6 +23,19 @@ body {
 
 button, a { font: inherit; }
 
+.skip-link {
+  position: fixed;
+  z-index: 5;
+  top: 10px;
+  left: 10px;
+  padding: 10px 12px;
+  transform: translateY(-160%);
+  border-radius: 8px;
+  color: #071613;
+  background: var(--cyan);
+}
+.skip-link:focus { transform: translateY(0); }
+
 .app-shell {
   width: min(1120px, calc(100% - 40px));
   margin: 0 auto;
