@@ -68,6 +68,9 @@ h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
 .side-panel h2 { margin: 0; font-size: 15px; }
 .side-panel p { font-size: 13px; line-height: 1.6; }
 .ride-state { display: flex; align-items: center; gap: 8px; margin: 18px 0; color: #b6c8ce; font-size: 12px; }
+.ride-state.is-tracking { color: var(--cyan); }
+.ride-state.is-tracking .live-dot { box-shadow: 0 0 10px #62e2d2a0; animation: pulse 1.8s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
 .action-row { display: flex; gap: 8px; }
 .button {
   min-height: 38px;

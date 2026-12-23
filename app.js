@@ -50,7 +50,9 @@ function renderHazards() {
 function setTracking(isTracking) {
   state.tracking = isTracking;
   elements.trackButton.textContent = isTracking ? "Stop tracking" : "Start tracking";
-  elements.rideState.textContent = isTracking ? "Tracking demo" : "Standby";
+  elements.rideState.textContent = isTracking ? "Tracking demo · detections simulated" : "Standby";
+  elements.rideState.classList.toggle("is-tracking", isTracking);
+  elements.sceneStatus.textContent = isTracking ? "TRACKING DEMO" : state.cameraStream ? "LIVE CAMERA" : "DEMO SCENE";
 }
 
 elements.trackButton.addEventListener("click", () => setTracking(!state.tracking));
