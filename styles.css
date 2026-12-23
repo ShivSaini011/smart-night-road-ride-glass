@@ -98,6 +98,14 @@ h1 { margin: 8px 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: -.04em; }
 .count-pill { min-width: 20px; padding: 3px 6px; border-radius: 12px; color: var(--cyan); background: #62e2d21b; text-align: center; font-size: 10px; }
 .hazard-list { display: grid; gap: 8px; margin-top: 12px; }
 .empty-state { margin: 0 !important; padding: 14px; border: 1px dashed var(--line); border-radius: 9px; color: var(--muted); font-size: 11px !important; text-align: center; }
+.hazard-card { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #0c1921; }
+.hazard-card > div { display: grid; gap: 5px; }
+.hazard-card strong { color: #e2ecef; font-size: 11px; }
+.hazard-card small { color: var(--muted); font-size: 10px; }
+.severity-dot { flex: 0 0 7px; height: 7px; margin-top: 3px; border-radius: 50%; }
+.severity-low { background: var(--cyan); }
+.severity-medium { background: var(--amber); }
+.severity-high { background: #ff7777; }
 .road-scene { position: relative; min-height: 450px; overflow: hidden; background: #101e28; }
 .horizon { position: absolute; inset: 0 0 43%; background: linear-gradient(#1b3842, #172c35 60%, #15242b); }
 .road {
