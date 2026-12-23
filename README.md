@@ -20,3 +20,17 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+## Try the dashboard
+
+- **Start tracking** enables the demo tracking state.
+- **Simulate pothole detection** adds a sample hazard card and lens-style road
+  marker. It does not analyze camera frames.
+- **Use camera** requests a local camera preview; the browser may require
+  `localhost` or HTTPS and explicit permission.
+- **Share location** requests a one-time browser location and displays rounded
+  coordinates locally. No location or camera data is uploaded.
+- **Clear** removes the current in-memory sample reports.
+
+The interface is responsive and can be opened on a phone-sized display to
+preview a glasses-style HUD layout.
